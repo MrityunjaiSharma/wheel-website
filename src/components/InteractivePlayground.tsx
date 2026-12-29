@@ -69,8 +69,8 @@ export function InteractivePlayground({ wheels }: InteractivePlaygroundProps) {
         <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-black/50">
           Try It Right Here
         </p>
-        <h3 className="font-serif text-4xl leading-[1.03] text-[#111218] sm:text-5xl">
-          Real artwork. <em className="italic">Real GIF</em> icons. Zero clutter.
+        <h3 className="font-display text-4xl font-bold leading-[1.06] tracking-[-0.03em] text-[#111218] sm:text-5xl">
+          Real artwork. Real GIF icons. Zero clutter.
         </h3>
         <p className="text-[15px] leading-relaxed text-black/68">
           Switch themes below the wheel to see how custom backgrounds and animated GIF tiles snap into a clean beveled ring—then drag across any corner to feel the 3D glass tilt.

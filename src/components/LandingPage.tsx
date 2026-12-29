@@ -16,7 +16,7 @@ import {
 import type { ReleaseManifest, WheelItem } from "../data/catalog";
 import { isPlaceholderUrl, safeHttpsUrl } from "../data/catalog";
 import { InteractivePlayground } from "./InteractivePlayground";
-import { WheelDisc3D } from "./WheelDisc3D";
+import { WheelDisc3D, WheelIconContent } from "./WheelDisc3D";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 
@@ -83,19 +83,36 @@ export function LandingPage({
     const mm = gsap.matchMedia();
     const ctx = gsap.context(() => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Chapter 1: Hero rising wheel gently rotates & lifts slightly on scroll (never hides copy into empty space!)
-        gsap.to(".hero-wheel-stage", {
-          y: -60,
-          scale: 0.94,
-          rotateZ: 18,
-          ease: "none",
+        // Chapter 1: Giant rising Brave Browser planet-wheel rotates smoothly on scroll
+        // while orbiting icon tiles counter-rotate so they always stay upright!
+        const planetTl = gsap.timeline({
           scrollTrigger: {
             trigger: ".hero-section",
             start: "top top",
-            end: "bottom top",
-            scrub: 0.8,
+            end: "bottom+=40% top",
+            scrub: 0.9,
           },
         });
+        planetTl.to(
+          ".hero-planet-rotor",
+          { rotate: 140, ease: "none" },
+          0,
+        );
+        planetTl.to(
+          ".hero-planet-icon",
+          { rotate: -140, ease: "none" },
+          0,
+        );
+        planetTl.to(
+          ".hero-planet-art",
+          { rotate: 52, scale: 1.08, ease: "none" },
+          0,
+        );
+        planetTl.to(
+          ".hero-planet-wrap",
+          { y: -48, scale: 0.96, ease: "none" },
+          0,
+        );
 
         // Chapter 2: PortalGL-style 5-disc floating arc scrubbed to scroll
         gsap.fromTo(
@@ -169,10 +186,10 @@ export function LandingPage({
       />
 
       {/* ================================================================ */}
-      {/* CHAPTER 1: Rich Textured Hero with Real Illuminated Hero Wheel   */}
+      {/* CHAPTER 1: Rising Brave Browser Planet-Wheel Hero                */}
       {/* ================================================================ */}
-      <section className="hero-section ambient-dots relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 pt-24 pb-10 sm:pt-24">
-        {/* Multi-layered rich ambient artwork bloom behind the hero */}
+      <section className="hero-section ambient-dots relative flex min-h-[100svh] flex-col items-center justify-start overflow-hidden px-6 pt-24 pb-10 sm:pt-28">
+        {/* Multi-layered rich ambient artwork bloom behind the planet-wheel */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -180,32 +197,35 @@ export function LandingPage({
           <img
             src="./assets/user/goku-sparks.gif"
             alt=""
-            className="absolute left-1/2 top-[62%] h-[900px] w-[900px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover opacity-22 blur-[110px] saturate-150"
+            className="absolute left-1/2 top-[76%] h-[1100px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full object-cover opacity-32 blur-[120px] saturate-150"
           />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_72%,rgba(192,132,252,0.22),rgba(56,189,248,0.1)_38%,rgba(8,9,16,0.94)_74%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_78%_68%_at_50%_82%,rgba(232,72,165,0.28),rgba(124,58,237,0.22)_34%,rgba(8,9,16,0.94)_74%)]" />
         </div>
 
-        {/* Hero Copy (NEVER fades to opacity 0!) */}
+        {/* Hero Copy sitting cleanly above the rising planet-wheel horizon */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative z-10 flex max-w-3xl flex-col items-center text-center"
+          className="relative z-20 flex max-w-3xl flex-col items-center text-center"
         >
-          <Badge variant="signal" className="mb-5 px-3.5 py-1 text-xs shadow-[0_0_24px_rgba(168,85,247,0.35)]">
+          <Badge
+            variant="signal"
+            className="mb-5 px-3.5 py-1 text-xs shadow-[0_0_24px_rgba(232,72,165,0.34)]"
+          >
             <span className="h-1.5 w-1.5 rounded-full bg-fuchsia-300" />
             v{manifest.version} &middot; Animated GIF Wheels &amp; OBS Studio
           </Badge>
 
-          <h1 className="font-display text-[clamp(42px,6.8vw,78px)] font-bold leading-[1.0] tracking-[-0.035em] text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.45)]">
+          <h1 className="font-display text-[clamp(44px,6.8vw,78px)] font-bold leading-[1.0] tracking-[-0.03em] text-white drop-shadow-[0_6px_32px_rgba(0,0,0,0.65)]">
             Every action at your cursor.
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">
-            A tactile radial launcher for macOS. Wrap any app in real animated GIF artwork, custom icon tiles, clipboard history, and silent OBS scene control.
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+            A fast, native radial launcher for macOS. Wrap any app in real animated GIF artwork, custom icon tiles, clipboard history, and silent OBS scene control.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Button variant="primary" size="lg" onClick={onDownload}>
               <Download className="h-4 w-4" />
               Download for macOS
@@ -215,33 +235,96 @@ export function LandingPage({
               <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
-        </motion.div>
-
-        {/* Centerpiece Real 3D Illuminated Hero Wheel (NOT an empty dark dome!) */}
-        <div className="hero-wheel-stage relative z-10 mt-8 flex flex-col items-center">
-          {/* Glowing backlit orbital halo behind the real wheel */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-12 rounded-full bg-[radial-gradient(circle,rgba(232,72,165,0.42)_0%,rgba(124,58,237,0.3)_34%,rgba(56,189,248,0.16)_56%,transparent_72%)] blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-5 rounded-full border border-white/12 opacity-60 shadow-[inset_0_0_40px_rgba(167,139,250,0.2)]"
-          />
-
-          {heroWheel && (
-            <WheelDisc3D wheel={heroWheel} size={292} maxTilt={20} />
-          )}
 
           <button
             type="button"
             onClick={() => scrollToSection("arc-showcase")}
-            className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/16 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white/85 shadow-lg backdrop-blur-xl transition hover:border-white/30 hover:bg-white/[0.12] cursor-pointer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/18 bg-black/45 px-4 py-1.5 text-xs font-medium text-white/85 shadow-lg backdrop-blur-xl transition hover:border-white/35 hover:bg-black/65 cursor-pointer"
           >
-            <span>Scroll to explore</span>
+            <span>Scroll to rotate</span>
             <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
           </button>
+        </motion.div>
+
+        {/* Massive Rising Brave Browser Planet-Wheel (Axrina / Quantum silhouette + real animated GIF!) */}
+        <div
+          aria-hidden="true"
+          className="hero-planet-wrap pointer-events-none absolute left-1/2 top-[60vh] z-10 h-[860px] w-[860px] -translate-x-1/2 sm:top-[58vh] sm:h-[1060px] sm:w-[1060px] lg:top-[56vh] lg:h-[1200px] lg:w-[1200px]"
+        >
+          {/* Outer atmospheric glowing corona hugging the planet horizon */}
+          <div className="absolute -inset-8 rounded-full bg-[radial-gradient(circle_at_50%_10%,rgba(244,114,182,0.72),rgba(168,85,247,0.52)_22%,rgba(56,189,248,0.28)_40%,transparent_66%)] blur-2xl" />
+
+          {/* Spherical Beveled Planet-Wheel Body */}
+          <div className="relative h-full w-full overflow-hidden rounded-full border-[2.5px] border-fuchsia-200/75 bg-[#090a14] shadow-[0_-24px_120px_rgba(232,72,165,0.48),inset_0_8px_48px_rgba(255,255,255,0.38),inset_0_0_90px_rgba(124,58,237,0.52)]">
+            {/* Rotating Real Brave Browser Animated GIF Artwork */}
+            <img
+              src="./assets/user/goku-sparks.gif"
+              alt=""
+              className="hero-planet-art h-full w-full scale-105 object-cover opacity-95 will-change-transform"
+            />
+
+            {/* Spherical 3D glass rim lighting & atmospheric terminator shadow */}
+            <div
+              className="absolute inset-0 rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 4%, rgba(255,255,255,0.34) 0%, rgba(244,114,182,0.16) 18%, rgba(8,9,18,0.18) 54%, rgba(4,5,12,0.88) 88%), radial-gradient(circle at 50% 50%, transparent 56%, rgba(4,5,14,0.68) 100%)",
+                boxShadow:
+                  "inset 0 6px 26px rgba(255,255,255,0.52), inset 0 -40px 100px rgba(0,0,0,0.82)",
+              }}
+            />
+
+            {/* Subtle etched radial dial marks */}
+            <div
+              className="hero-planet-rotor absolute inset-3 rounded-full opacity-40 will-change-transform"
+              style={{
+                background:
+                  "repeating-conic-gradient(from -90deg, rgba(255,255,255,0.75) 0deg 0.45deg, transparent 0.45deg 15deg)",
+                maskImage:
+                  "radial-gradient(circle, transparent 84%, black 86%, black 98%, transparent 100%)",
+                WebkitMaskImage:
+                  "radial-gradient(circle, transparent 84%, black 86%, black 98%, transparent 100%)",
+              }}
+            />
+          </div>
+
+          {/* Orbiting Brave Browser Slice Icon Tiles (rotate around the planet on scroll & stay upright!) */}
+          <div className="hero-planet-rotor pointer-events-auto absolute inset-0 will-change-transform">
+            {(heroWheel?.previewSlices ?? []).map((slice, idx, arr) => {
+              const count = Math.max(1, arr.length);
+              // Distribute evenly around the full ring (starting straight at 12 o'clock)
+              const angle = (idx / count) * Math.PI * 2 - Math.PI / 2;
+              const radiusPct = 38.5;
+              const leftPct = 50 + Math.cos(angle) * radiusPct;
+              const topPct = 50 + Math.sin(angle) * radiusPct;
+              return (
+                <div
+                  key={`${slice.label}-${idx}`}
+                  title={slice.label}
+                  style={{
+                    left: `${leftPct}%`,
+                    top: `${topPct}%`,
+                  }}
+                  className="absolute -translate-x-1/2 -translate-y-1/2"
+                >
+                  <div className="hero-planet-icon h-14 w-14 overflow-hidden rounded-[26%] border border-white/45 bg-[#121520]/88 shadow-[0_14px_34px_rgba(0,0,0,0.68),0_0_24px_rgba(232,72,165,0.34),inset_0_1.5px_0_rgba(255,255,255,0.5)] backdrop-blur-md will-change-transform sm:h-[72px] sm:w-[72px]">
+                    <WheelIconContent
+                      icon={slice.icon}
+                      label={slice.label}
+                      iconSize={72}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
+
+        {/* Bottom fade blending the rising planet smoothly into Chapter 2 */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#080910] via-[#080910]/65 to-transparent"
+        />
       </section>
 
       {/* ================================================================ */}
