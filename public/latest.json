@@ -1,0 +1,7 @@
+{
+  "version": "0.1.0",
+  "downloadUrl": "https://example.com/wheel/download",
+  "notes": "Context-aware radial launcher for macOS with animated GIF wheels, OBS Studio control, clipboard history, and 1-click wheel://import.",
+  "minMacOs": "14.0",
+  "publishedAt": "2026-12-29"
+}
