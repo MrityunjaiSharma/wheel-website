@@ -25,7 +25,7 @@ export function safeImageUrl(url: unknown): string {
   if (/^data:image\/(?:png|jpe?g|gif|webp|svg\+xml);base64,[A-Za-z0-9+/=\s]+$/i.test(trimmed)) {
     return trimmed;
   }
-  if (/^(?:\.\/)?assets\/[A-Za-z0-9._-]+\.(?:gif|png|jpe?g|webp|svg)$/i.test(trimmed)) {
+  if (/^(?:\.\/)?assets\/(?:[A-Za-z0-9._-]+\/)*[A-Za-z0-9._-]+\.(?:gif|png|jpe?g|webp|svg)$/i.test(trimmed)) {
     return trimmed;
   }
   return "";
@@ -191,6 +191,8 @@ export function parseWheelBundle(rawText: string, fileName: string): WheelItem {
       iconUrl = safeImageUrl(lookupMapEntry(iconsMap, rawIcon, ["custom:"]));
     } else if (rawIcon && typeof iconsMap[rawIcon] === "string") {
       iconUrl = safeImageUrl(iconsMap[rawIcon]);
+    } else if (/^[a-z0-9-]+$/.test(rawIcon)) {
+      iconUrl = rawIcon;
     }
     return { label, icon: iconUrl, actionType: actionTypeLabel(action) };
   });

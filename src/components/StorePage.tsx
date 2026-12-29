@@ -9,8 +9,8 @@ import {
   Upload,
 } from "lucide-react";
 import { buildWheelDeepLink, type WheelItem } from "../data/catalog";
-import { parseWheelBundle, safeImageUrl } from "../lib/wheelParser";
-import { WheelDisc3D } from "./WheelDisc3D";
+import { parseWheelBundle } from "../lib/wheelParser";
+import { WheelDisc3D, WheelIconContent } from "./WheelDisc3D";
 import { Badge } from "./ui/badge";
 import { Button } from "./ui/button";
 import {
@@ -157,7 +157,7 @@ export function StorePage({ wheels }: StorePageProps) {
   }
 
   return (
-    <div className="crosshair-grid-dark relative min-h-screen bg-[#07080d] px-5 pt-28 pb-28 sm:px-8">
+    <div className="ambient-dots relative min-h-screen px-5 pt-28 pb-28 sm:px-8">
       <div
         aria-hidden="true"
         className="film-grain pointer-events-none fixed inset-0 z-10 opacity-55"
@@ -274,6 +274,12 @@ export function StorePage({ wheels }: StorePageProps) {
           <AnimatePresence mode="popLayout">
             {filtered.map((wheel) => {
               const warningCount = (wheel.shellCount ?? 0) + (wheel.applescriptCount ?? 0);
+              const haloUrl = wheel.bg
+                ? wheel.bg.startsWith("data:") || wheel.bg.startsWith("./")
+                  ? wheel.bg
+                  : `./${wheel.bg}`
+                : "";
+              const isHeroCard = Boolean(wheel.featured) && activeTag === "All" && !query.trim();
               return (
                 <motion.article
                   key={wheel.id ?? wheel.slug}
@@ -282,25 +288,49 @@ export function StorePage({ wheels }: StorePageProps) {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.92 }}
                   transition={{ type: "spring", stiffness: 260, damping: 24 }}
-                  className="group flex flex-col overflow-hidden rounded-3xl border border-white/12 bg-white/[0.04] backdrop-blur-2xl transition-colors hover:border-white/25 hover:bg-white/[0.06]"
+                  className={`glass-panel group relative flex overflow-hidden rounded-[28px] transition-all duration-300 hover:-translate-y-1 hover:border-white/28 ${
+                    isHeroCard
+                      ? "flex-col md:col-span-2 md:flex-row lg:col-span-3"
+                      : "flex-col"
+                  }`}
                 >
-                  {/* 3D Specimen Stage */}
-                  <div className="relative flex h-[296px] items-center justify-center overflow-hidden border-b border-white/10 bg-[radial-gradient(circle_at_50%_45%,rgba(124,58,237,0.12),rgba(6,8,14,0.85)_72%)]">
-                    <div className="pointer-events-none absolute left-3.5 top-3.5">
-                      <Badge variant={wheel.uploaded ? "signal" : "glass"}>
-                        {wheel.tag}
+                  {/* 3D Specimen Stage with dynamic artwork ambient bleed */}
+                  <div
+                    className={`relative flex items-center justify-center overflow-hidden ${
+                      isHeroCard
+                        ? "h-[320px] border-b border-white/10 md:h-auto md:w-[44%] md:border-b-0 md:border-r"
+                        : "h-[306px] border-b border-white/10"
+                    }`}
+                  >
+                    {haloUrl && (
+                      <img
+                        src={haloUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-38 blur-3xl saturate-150 transition duration-500 group-hover:scale-150 group-hover:opacity-54"
+                      />
+                    )}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,transparent_28%,rgba(7,8,14,0.68)_100%)]"
+                    />
+                    <div className="pointer-events-none absolute left-3.5 top-3.5 z-10 flex items-center gap-1.5">
+                      <Badge variant={wheel.uploaded || wheel.featured ? "signal" : "glass"}>
+                        {wheel.featured ? "Featured" : wheel.tag}
                       </Badge>
                     </div>
-                    <div className="pointer-events-none absolute right-3.5 top-3.5">
+                    <div className="pointer-events-none absolute right-3.5 top-3.5 z-10">
                       <Badge variant="glass">{wheel.bgBadge ?? "LIVE GIF"}</Badge>
                     </div>
 
-                    <WheelDisc3D
-                      wheel={wheel}
-                      size={224}
-                      maxTilt={22}
-                      onSelect={() => setSelectedWheel(wheel)}
-                    />
+                    <div className="relative z-10 py-6">
+                      <WheelDisc3D
+                        wheel={wheel}
+                        size={isHeroCard ? 256 : 232}
+                        maxTilt={24}
+                        onSelect={() => setSelectedWheel(wheel)}
+                      />
+                    </div>
                   </div>
 
                   {/* Card Info */}
@@ -453,28 +483,17 @@ export function StorePage({ wheels }: StorePageProps) {
                   Included Slices ({selectedWheel.previewSlices.length})
                 </h3>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                  {selectedWheel.previewSlices.map((s, idx) => {
-                    const icon = safeImageUrl(s.icon);
-                    return (
-                      <div
-                        key={`${s.label}-${idx}`}
-                        className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-white/85"
-                      >
-                        {icon ? (
-                          <img
-                            src={icon}
-                            alt=""
-                            className="h-6 w-6 rounded-md object-cover"
-                          />
-                        ) : (
-                          <span className="grid h-6 w-6 shrink-0 place-items-center rounded-md bg-white/10 font-mono text-[10px] font-bold">
-                            {s.label.slice(0, 1).toUpperCase()}
-                          </span>
-                        )}
-                        <span className="truncate">{s.label}</span>
-                      </div>
-                    );
-                  })}
+                  {selectedWheel.previewSlices.map((s, idx) => (
+                    <div
+                      key={`${s.label}-${idx}`}
+                      className="flex items-center gap-2.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-2 text-xs text-white/90"
+                    >
+                      <span className="h-7 w-7 shrink-0 overflow-hidden rounded-lg border border-white/20 shadow-sm">
+                        <WheelIconContent icon={s.icon} label={s.label} iconSize={28} />
+                      </span>
+                      <span className="truncate font-medium">{s.label}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
 

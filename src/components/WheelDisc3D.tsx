@@ -1,8 +1,66 @@
 import * as React from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from "framer-motion";
+import {
+  AppWindow,
+  Camera,
+  Clipboard,
+  Code2,
+  Disc,
+  Folder,
+  Lock,
+  MicOff,
+  Monitor,
+  Pause,
+  Pencil,
+  Play,
+  Plus,
+  Power,
+  Radio,
+  RefreshCw,
+  RotateCcw,
+  Save,
+  Search,
+  Sparkles,
+  Sun,
+  Terminal,
+  Video,
+  Volume2,
+  VolumeX,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import type { WheelItem } from "../data/catalog";
 import { labelToMonogram, safeImageUrl } from "../lib/wheelParser";
 import { cn } from "../lib/utils";
+
+const LUCIDE_ICON_MAP: Record<string, LucideIcon> = {
+  plus: Plus,
+  x: X,
+  "refresh-cw": RefreshCw,
+  "rotate-ccw": RotateCcw,
+  search: Search,
+  camera: Camera,
+  lock: Lock,
+  clipboard: Clipboard,
+  "volume-2": Volume2,
+  "volume-x": VolumeX,
+  sun: Sun,
+  terminal: Terminal,
+  folder: Folder,
+  "code-2": Code2,
+  save: Save,
+  pencil: Pencil,
+  "app-window": AppWindow,
+  sparkles: Sparkles,
+  play: Play,
+  video: Video,
+  monitor: Monitor,
+  pause: Pause,
+  power: Power,
+  disc: Disc,
+  radio: Radio,
+  "mic-off": MicOff,
+};
 
 interface WheelDisc3DProps {
   wheel: WheelItem;
@@ -14,18 +72,48 @@ interface WheelDisc3DProps {
   onSelect?: () => void;
 }
 
+export function WheelIconContent({ icon, label, iconSize }: { icon: string; label: string; iconSize: number }) {
+  const safeUrl = safeImageUrl(icon);
+  if (safeUrl) {
+    const normalized = safeUrl.startsWith("data:") || safeUrl.startsWith("./") ? safeUrl : `./${safeUrl}`;
+    return (
+      <img
+        src={normalized}
+        alt={label}
+        draggable={false}
+        className="h-full w-full object-cover"
+      />
+    );
+  }
+  const IconComp = LUCIDE_ICON_MAP[icon];
+  if (IconComp) {
+    return (
+      <span className="grid h-full w-full place-items-center bg-[linear-gradient(155deg,rgba(46,50,68,0.92),rgba(14,16,24,0.96))] text-white/95">
+        <IconComp
+          style={{ width: Math.round(iconSize * 0.52), height: Math.round(iconSize * 0.52) }}
+          strokeWidth={1.9}
+        />
+      </span>
+    );
+  }
+  return (
+    <span className="grid h-full w-full place-items-center bg-[linear-gradient(155deg,rgba(54,60,82,0.92),rgba(18,20,30,0.96))] text-[10px] font-bold tracking-wide text-white/95">
+      {labelToMonogram(label)}
+    </span>
+  );
+}
+
 /**
- * Multi-layered 3D circular Wheel specimen.
- * Tilts smoothly toward the cursor / corners using Framer Motion springs,
- * with a specular iridescent sheen and translateZ parallax across rim, GIF backdrop,
- * radial icons, and center hub.
+ * Multi-layered 3D circular Wheel specimen matching the real Wheel macOS app.
+ * Tilts smoothly toward cursor/corners with dynamic specular sheen, ambient artwork bloom,
+ * rounded beveled icon tiles (supporting real animated GIFs & Lucide glyphs), and floating hub.
  */
 export function WheelDisc3D({
   wheel,
   size = 248,
   className,
   interactive = true,
-  maxTilt = 18,
+  maxTilt = 20,
   showCenter = true,
   onSelect,
 }: WheelDisc3DProps) {
@@ -34,37 +122,40 @@ export function WheelDisc3D({
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
 
-  const springCfg = { stiffness: 260, damping: 22, mass: 0.55 };
+  const springCfg = { stiffness: 250, damping: 21, mass: 0.55 };
   const smoothX = useSpring(mouseX, springCfg);
   const smoothY = useSpring(mouseY, springCfg);
 
   const rotateY = useTransform(smoothX, [0, 1], [-maxTilt, maxTilt]);
   const rotateX = useTransform(smoothY, [0, 1], [maxTilt, -maxTilt]);
-  const shadowX = useTransform(smoothX, [0, 1], [18, -18]);
-  const shadowY = useTransform(smoothY, [0, 1], [14, -10]);
+  const shadowX = useTransform(smoothX, [0, 1], [22, -22]);
+  const shadowY = useTransform(smoothY, [0, 1], [16, -12]);
 
-  const sheenX = useTransform(smoothX, [0, 1], ["12%", "88%"]);
-  const sheenY = useTransform(smoothY, [0, 1], ["10%", "90%"]);
-  const sheenBackground = useMotionTemplate`radial-gradient(circle at ${sheenX} ${sheenY}, rgba(255,255,255,0.34) 0%, rgba(167,139,250,0.16) 28%, rgba(56,189,248,0.08) 48%, transparent 72%)`;
+  const sheenX = useTransform(smoothX, [0, 1], ["8%", "92%"]);
+  const sheenY = useTransform(smoothY, [0, 1], ["6%", "94%"]);
+  const sheenBackground = useMotionTemplate`radial-gradient(circle at ${sheenX} ${sheenY}, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.12) 22%, rgba(167,139,250,0.08) 44%, transparent 68%)`;
 
   const accent = wheel.accent ?? [124, 58, 237];
-  const glowColor = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, 0.42)`;
-  const bgUrl = safeImageUrl(wheel.bg);
-  const bgOpacity = typeof wheel.bgOpacity === "number" ? wheel.bgOpacity : 0.9;
+  const glowColor = `rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, 0.55)`;
+  const bgUrlRaw = safeImageUrl(wheel.bg);
+  const bgUrl = bgUrlRaw
+    ? bgUrlRaw.startsWith("data:") || bgUrlRaw.startsWith("./")
+      ? bgUrlRaw
+      : `./${bgUrlRaw}`
+    : "";
+  const bgOpacity = typeof wheel.bgOpacity === "number" ? wheel.bgOpacity : 1;
 
   const slices = wheel.previewSlices.slice(0, 10);
   const sliceCount = Math.max(1, slices.length);
   const ringRadius = size * 0.34;
-  const iconSize = Math.max(25, Math.round(size * 0.145));
-  const hubSize = Math.round(size * (size < 190 ? 0.31 : 0.28));
+  const iconSize = Math.max(26, Math.round(size * 0.165));
+  const hubSize = Math.round(size * (size < 190 ? 0.3 : 0.27));
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (!interactive) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - rect.left) / rect.width;
-    const ny = (e.clientY - rect.top) / rect.height;
-    mouseX.set(Math.min(1, Math.max(0, nx)));
-    mouseY.set(Math.min(1, Math.max(0, ny)));
+    mouseX.set(Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width)));
+    mouseY.set(Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height)));
   }
 
   function handlePointerLeave() {
@@ -81,21 +172,21 @@ export function WheelDisc3D({
       onPointerLeave={handlePointerLeave}
       onClick={onSelect}
     >
-      {/* Dynamic floating shadow cast beneath the tilted disc */}
+      {/* Dynamic colored ambient shadow floating behind the disc */}
       <motion.div
         aria-hidden="true"
         className="pointer-events-none absolute rounded-full blur-2xl"
         style={{
-          width: size * 0.86,
-          height: size * 0.86,
+          width: size * 0.94,
+          height: size * 0.94,
           x: shadowX,
           y: shadowY,
-          background: `radial-gradient(circle, ${glowColor} 0%, rgba(0,0,0,0.65) 70%)`,
+          background: `radial-gradient(circle, ${glowColor} 0%, rgba(0,0,0,0.72) 72%)`,
           opacity: 0.72,
         }}
       />
 
-      {/* Tilted 3D Disc Container */}
+      {/* Tilted 3D Disc */}
       <motion.div
         className="preserve-3d relative rounded-full"
         style={{
@@ -104,21 +195,24 @@ export function WheelDisc3D({
           rotateX: interactive ? rotateX : 0,
           rotateY: interactive ? rotateY : 0,
         }}
-        whileHover={interactive ? { scale: 1.045 } : undefined}
-        transition={{ type: "spring", stiffness: 280, damping: 24 }}
+        whileHover={interactive ? { scale: 1.055 } : undefined}
+        transition={{ type: "spring", stiffness: 280, damping: 22 }}
       >
-        {/* Layer 0: Sculpted metallic-iridescent outer thickness rim */}
+        {/* Sculpted beveled glass outer thickness ring */}
         <div
           aria-hidden="true"
-          className="iridescent-ring absolute inset-0 rounded-full p-[2px] shadow-[0_24px_55px_rgba(0,0,0,0.62)]"
-          style={{ transform: "translateZ(-4px)" }}
+          className="absolute inset-0 rounded-full p-[2.5px] shadow-[0_28px_60px_rgba(0,0,0,0.72),0_0_24px_rgba(255,255,255,0.08)]"
+          style={{
+            transform: "translateZ(-5px)",
+            background: `conic-gradient(from 30deg, rgba(255,255,255,0.75), rgba(${accent[0]},${accent[1]},${accent[2]},0.75), rgba(255,255,255,0.18), rgba(255,255,255,0.72), rgba(${accent[0]},${accent[1]},${accent[2]},0.55), rgba(255,255,255,0.75))`,
+          }}
         >
-          <div className="h-full w-full rounded-full bg-[#0d0f18]" />
+          <div className="h-full w-full rounded-full bg-[#090b12]" />
         </div>
 
-        {/* Layer 1: Circular Wheel Face + Embedded GIF / Image Background */}
+        {/* Full-bleed circular artwork / animated GIF face */}
         <div
-          className="absolute inset-[2px] overflow-hidden rounded-full border border-white/20 bg-[radial-gradient(circle_at_35%_28%,rgba(52,58,84,0.75),rgba(10,12,20,0.96))]"
+          className="absolute inset-[2.5px] overflow-hidden rounded-full border border-white/25 bg-[#0c0e16]"
           style={{ transform: "translateZ(4px)" }}
         >
           {bgUrl ? (
@@ -133,50 +227,42 @@ export function WheelDisc3D({
             <div
               className="h-full w-full"
               style={{
-                background: `radial-gradient(circle at 30% 25%, rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, 0.34), rgba(10, 12, 20, 0.94) 68%)`,
+                background: `radial-gradient(circle at 30% 25%, rgba(${accent[0]}, ${accent[1]}, ${accent[2]}, 0.45), rgba(10, 12, 20, 0.96) 70%)`,
               }}
             />
           )}
 
-          {/* Subtle radial divider ticks like an etched glass dial */}
+          {/* Subtle glass edge vignette & inner dome specular */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full opacity-25"
+            className="pointer-events-none absolute inset-0 rounded-full"
             style={{
-              background: `repeating-conic-gradient(from -90deg, rgba(255,255,255,0.45) 0deg 1deg, transparent 1deg ${360 / sliceCount}deg)`,
-              maskImage: "radial-gradient(circle, transparent 36%, black 60%, black 98%, transparent 100%)",
-              WebkitMaskImage:
-                "radial-gradient(circle, transparent 36%, black 60%, black 98%, transparent 100%)",
+              background:
+                "radial-gradient(circle at 50% 50%, transparent 54%, rgba(4,6,12,0.52) 100%), radial-gradient(circle at 28% 18%, rgba(255,255,255,0.28), transparent 44%)",
+              boxShadow: "inset 0 2px 10px rgba(255,255,255,0.34), inset 0 -10px 24px rgba(0,0,0,0.45)",
             }}
-          />
-
-          {/* Inner glass depth vignette */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-full shadow-[inset_0_0_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.4)]"
           />
         </div>
 
-        {/* Layer 2: Dynamic pointer-tracked iridescent specular sheen */}
+        {/* Dynamic pointer-tracked specular glare */}
         <motion.div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-[2px] rounded-full mix-blend-screen"
+          className="pointer-events-none absolute inset-[2.5px] rounded-full mix-blend-screen"
           style={{
             background: sheenBackground,
             transform: "translateZ(12px)",
           }}
         />
 
-        {/* Layer 3: Floating radial slice icons with real parallax elevation */}
+        {/* Floating beveled rounded-square icons (GIF + Lucide, matching real Wheel app) */}
         <div
           className="preserve-3d absolute inset-0"
-          style={{ transform: "translateZ(24px)" }}
+          style={{ transform: "translateZ(26px)" }}
         >
           {slices.map((slice, idx) => {
             const angle = (idx / sliceCount) * Math.PI * 2 - Math.PI / 2;
             const x = size / 2 + Math.cos(angle) * ringRadius;
             const y = size / 2 + Math.sin(angle) * ringRadius;
-            const safeIcon = safeImageUrl(slice.icon);
             return (
               <motion.button
                 key={`${slice.label}-${idx}`}
@@ -185,8 +271,8 @@ export function WheelDisc3D({
                 aria-label={slice.label}
                 onMouseEnter={() => setHoveredLabel(slice.label)}
                 onMouseLeave={() => setHoveredLabel(null)}
-                whileHover={{ scale: 1.24, zIndex: 10 }}
-                transition={{ type: "spring", stiffness: 420, damping: 22 }}
+                whileHover={{ scale: 1.24, zIndex: 12 }}
+                transition={{ type: "spring", stiffness: 420, damping: 20 }}
                 style={{
                   position: "absolute",
                   left: x - iconSize / 2,
@@ -194,37 +280,28 @@ export function WheelDisc3D({
                   width: iconSize,
                   height: iconSize,
                 }}
-                className="overflow-hidden rounded-[9px] border border-white/25 bg-[#121521]/90 shadow-[0_6px_16px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.38)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 cursor-pointer"
+                className="overflow-hidden rounded-[26%] border border-white/30 bg-[#121520]/90 shadow-[0_8px_20px_rgba(0,0,0,0.62),inset_0_1.5px_0_rgba(255,255,255,0.45),inset_0_-1px_0_rgba(0,0,0,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 cursor-pointer"
               >
-                {safeIcon ? (
-                  <img
-                    src={safeIcon}
-                    alt={slice.label}
-                    draggable={false}
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <span className="grid h-full w-full place-items-center bg-gradient-to-br from-slate-600/80 to-slate-900 text-[10px] font-bold tracking-wide text-white/95">
-                    {labelToMonogram(slice.label)}
-                  </span>
-                )}
+                <WheelIconContent icon={slice.icon} label={slice.label} iconSize={iconSize} />
               </motion.button>
             );
           })}
         </div>
 
-        {/* Layer 4: Highest floating center hub */}
+        {/* Highest floating frosted glass hub */}
         {showCenter && (
           <div
-            className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/30 bg-[#090b12]/76 px-2 text-center font-semibold leading-[1.15] text-white/95 shadow-[0_10px_28px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.35)] backdrop-blur-xl"
+            className="pointer-events-none absolute left-1/2 top-1/2 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/35 bg-black/52 px-2 text-center font-semibold leading-[1.15] text-white shadow-[0_12px_28px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.45)] backdrop-blur-xl"
             style={{
               width: hubSize,
               height: hubSize,
-              fontSize: Math.max(8.5, Math.round(size * 0.044)),
-              transform: "translateZ(34px)",
+              fontSize: Math.max(8.5, Math.round(size * 0.045)),
+              transform: "translateZ(36px)",
             }}
           >
-            <span className="line-clamp-2 break-words">{hoveredLabel || wheel.app}</span>
+            <span className="line-clamp-2 break-words drop-shadow-sm">
+              {hoveredLabel || wheel.app}
+            </span>
           </div>
         )}
       </motion.div>

@@ -22,6 +22,7 @@ export interface WheelItem {
   accent?: [number, number, number];
   previewSlices: PreviewSlice[];
   uploaded?: boolean;
+  featured?: boolean;
   shellCount?: number;
   applescriptCount?: number;
 }
@@ -79,8 +80,8 @@ export async function loadCatalog(): Promise<WheelItem[]> {
       ...item,
       file: typeof item.file === "string" ? `./${item.file.replace(/^\.?\//, "")}` : "",
       bg: typeof item.bg === "string" ? `./${item.bg.replace(/^\.?\//, "")}` : "",
-      bgBadge: "LIVE GIF",
-      bgOpacity: 0.92,
+      bgBadge: typeof item.bgBadge === "string" ? item.bgBadge : "LIVE GIF",
+      bgOpacity: typeof item.bgOpacity === "number" ? item.bgOpacity : 1.0,
       downloadName: `${item.slug || "wheel"}.wheel.json`,
     }));
   } catch {
