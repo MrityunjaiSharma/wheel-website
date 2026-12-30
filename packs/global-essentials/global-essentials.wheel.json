@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "kind": "wheel-profile",
+  "profile": {
+    "id": "global-essentials",
+    "match": {
+      "type": "global"
+    },
+    "mode": "hold",
+    "slices": [
+      {
+        "label": "Screenshot",
+        "icon": "camera",
+        "action": {
+          "type": "system",
+          "command": "screenshot"
+        }
+      },
+      {
+        "label": "Clipboard",
+        "icon": "clipboard",
+        "action": {
+          "type": "clipboard",
+          "command": "open"
+        }
+      },
+      {
+        "label": "Volume",
+        "icon": "volume-2",
+        "action": {
+          "type": "system",
+          "command": "volume"
+        }
+      },
+      {
+        "label": "Brightness",
+        "icon": "sun",
+        "action": {
+          "type": "system",
+          "command": "brightness"
+        }
+      },
+      {
+        "label": "Mute",
+        "icon": "volume-x",
+        "action": {
+          "type": "system",
+          "command": "mute"
+        }
+      },
+      {
+        "label": "Lock Mac",
+        "icon": "lock",
+        "action": {
+          "type": "system",
+          "command": "lock"
+        }
+      },
+      {
+        "label": "Finder",
+        "icon": "folder",
+        "action": {
+          "type": "launch_app",
+          "bundleId": "com.apple.finder"
+        }
+      },
+      {
+        "label": "Search",
+        "icon": "search",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+space"
+        }
+      }
+    ]
+  },
+  "icons": {},
+  "backgrounds": {}
+}

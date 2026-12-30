@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "kind": "wheel-profile",
+  "profile": {
+    "id": "obs-live-desk",
+    "match": {
+      "type": "bundle",
+      "value": "com.obsproject.obs-studio"
+    },
+    "mode": "hold",
+    "slices": [
+      {
+        "label": "Starting",
+        "icon": "play",
+        "action": {
+          "type": "obs",
+          "command": "set_scene",
+          "scene": "Starting Soon"
+        }
+      },
+      {
+        "label": "Main Cam",
+        "icon": "video",
+        "action": {
+          "type": "obs",
+          "command": "set_scene",
+          "scene": "Main Camera"
+        }
+      },
+      {
+        "label": "Screen",
+        "icon": "monitor",
+        "action": {
+          "type": "obs",
+          "command": "set_scene",
+          "scene": "Screen Share"
+        }
+      },
+      {
+        "label": "BRB",
+        "icon": "pause",
+        "action": {
+          "type": "obs",
+          "command": "set_scene",
+          "scene": "BRB"
+        }
+      },
+      {
+        "label": "Ending",
+        "icon": "power",
+        "action": {
+          "type": "obs",
+          "command": "set_scene",
+          "scene": "Ending Soon"
+        }
+      },
+      {
+        "label": "Record",
+        "icon": "disc",
+        "action": {
+          "type": "obs",
+          "command": "toggle_record"
+        }
+      },
+      {
+        "label": "Stream",
+        "icon": "radio",
+        "action": {
+          "type": "obs",
+          "command": "toggle_stream"
+        }
+      },
+      {
+        "label": "Mute Mic",
+        "icon": "mic-off",
+        "action": {
+          "type": "obs",
+          "command": "toggle_mute_input",
+          "input": "Mic/Aux"
+        }
+      }
+    ]
+  },
+  "icons": {},
+  "backgrounds": {}
+}

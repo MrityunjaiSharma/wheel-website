@@ -1,0 +1,73 @@
+{
+  "slug": "premiere-timeline",
+  "title": "Premiere Timeline Ring",
+  "summary": "Razor, ripple trim, playback, markers, and export dialog placed around one quick flick.",
+  "category": "Editing",
+  "app": "Premiere Pro",
+  "appVersion": "Premiere Pro 2024+",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-26",
+  "popularity": 81,
+  "featured": false,
+  "accent": "#F59E0B",
+  "file": "premiere-timeline.wheel.json",
+  "flags": [],
+  "isSamplePlaceholder": true,
+  "commands": [
+    {
+      "label": "Select",
+      "icon": "mouse-pointer",
+      "shortcut": "V",
+      "type": "keystroke"
+    },
+    {
+      "label": "Razor",
+      "icon": "scissors",
+      "shortcut": "C",
+      "type": "keystroke"
+    },
+    {
+      "label": "Play",
+      "icon": "play",
+      "shortcut": "Space",
+      "type": "keystroke"
+    },
+    {
+      "label": "Marker",
+      "icon": "bookmark",
+      "shortcut": "M",
+      "type": "keystroke"
+    },
+    {
+      "label": "Undo",
+      "icon": "rotate-ccw",
+      "shortcut": "Cmd+Z",
+      "type": "keystroke"
+    },
+    {
+      "label": "Save",
+      "icon": "save",
+      "shortcut": "Cmd+S",
+      "type": "keystroke"
+    },
+    {
+      "label": "Zoom Fit",
+      "icon": "search",
+      "shortcut": "\\",
+      "type": "keystroke"
+    },
+    {
+      "label": "Export",
+      "icon": "download",
+      "shortcut": "Cmd+M",
+      "type": "keystroke"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-26",
+      "note": "Initial timeline cut & export pack."
+    }
+  ]
+}

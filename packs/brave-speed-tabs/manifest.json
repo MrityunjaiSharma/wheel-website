@@ -1,0 +1,78 @@
+{
+  "slug": "brave-speed-tabs",
+  "title": "Brave Speed Tabs",
+  "summary": "Essential tab navigation, reload, quick search, and screenshot access with zero chord stretching.",
+  "category": "Browsing",
+  "app": "Brave Browser",
+  "appVersion": "Brave 1.70+",
+  "version": "1.1.0",
+  "updatedAt": "2026-12-22",
+  "popularity": 94,
+  "featured": true,
+  "accent": "#FF6B1A",
+  "file": "brave-speed-tabs.wheel.json",
+  "flags": [],
+  "isSamplePlaceholder": true,
+  "commands": [
+    {
+      "label": "New Tab",
+      "icon": "plus",
+      "shortcut": "Cmd+T",
+      "type": "keystroke"
+    },
+    {
+      "label": "Close Tab",
+      "icon": "x",
+      "shortcut": "Cmd+W",
+      "type": "keystroke"
+    },
+    {
+      "label": "Reload",
+      "icon": "refresh-cw",
+      "shortcut": "Cmd+R",
+      "type": "keystroke"
+    },
+    {
+      "label": "Reopen",
+      "icon": "rotate-ccw",
+      "shortcut": "Shift+Cmd+T",
+      "type": "keystroke"
+    },
+    {
+      "label": "Address",
+      "icon": "search",
+      "shortcut": "Cmd+L",
+      "type": "keystroke"
+    },
+    {
+      "label": "Bookmark",
+      "icon": "bookmark",
+      "shortcut": "Cmd+D",
+      "type": "keystroke"
+    },
+    {
+      "label": "Find",
+      "icon": "compass",
+      "shortcut": "Cmd+F",
+      "type": "keystroke"
+    },
+    {
+      "label": "Volume",
+      "icon": "volume-2",
+      "shortcut": "System",
+      "type": "system"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-22",
+      "note": "Added Reopen Closed Tab and Bookmark toggle."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-01",
+      "note": "Initial sample pack release."
+    }
+  ]
+}

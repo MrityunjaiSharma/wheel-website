@@ -1,0 +1,78 @@
+{
+  "slug": "global-essentials",
+  "title": "Global Essentials",
+  "summary": "Everyday macOS controls—screenshot, clipboard ring, volume, brightness, lock, and Finder—always one gesture away.",
+  "category": "Productivity",
+  "app": "Global",
+  "appVersion": "macOS 14.0+",
+  "version": "1.3.0",
+  "updatedAt": "2026-12-27",
+  "popularity": 96,
+  "featured": false,
+  "accent": "#E5E7EB",
+  "file": "global-essentials.wheel.json",
+  "flags": [],
+  "isSamplePlaceholder": true,
+  "commands": [
+    {
+      "label": "Screenshot",
+      "icon": "camera",
+      "shortcut": "System",
+      "type": "system"
+    },
+    {
+      "label": "Clipboard",
+      "icon": "clipboard",
+      "shortcut": "Ring",
+      "type": "clipboard"
+    },
+    {
+      "label": "Volume",
+      "icon": "volume-2",
+      "shortcut": "Slider",
+      "type": "system"
+    },
+    {
+      "label": "Brightness",
+      "icon": "sun",
+      "shortcut": "Slider",
+      "type": "system"
+    },
+    {
+      "label": "Mute",
+      "icon": "volume-x",
+      "shortcut": "Toggle",
+      "type": "system"
+    },
+    {
+      "label": "Lock Mac",
+      "icon": "lock",
+      "shortcut": "System",
+      "type": "system"
+    },
+    {
+      "label": "Finder",
+      "icon": "folder",
+      "shortcut": "App",
+      "type": "launch_app"
+    },
+    {
+      "label": "Search",
+      "icon": "search",
+      "shortcut": "Cmd+Space",
+      "type": "keystroke"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-27",
+      "note": "Rebalanced slice positions for faster trackpad flicks."
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-12",
+      "note": "Added dedicated Clipboard Ring shortcut."
+    }
+  ]
+}

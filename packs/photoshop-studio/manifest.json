@@ -1,0 +1,61 @@
+{
+  "slug": "photoshop-studio",
+  "title": "Photoshop Studio Ring",
+  "summary": "Fast brush, eraser, move, transform, undo, and quick save slices for stylus and trackpad artists.",
+  "category": "Design",
+  "app": "Photoshop",
+  "appVersion": "Photoshop 2024+",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-24",
+  "popularity": 77,
+  "featured": false,
+  "accent": "#FB923C",
+  "file": "photoshop-studio.wheel.json",
+  "flags": [],
+  "isSamplePlaceholder": true,
+  "commands": [
+    {
+      "label": "Brush",
+      "icon": "pencil",
+      "shortcut": "B",
+      "type": "keystroke"
+    },
+    {
+      "label": "Eraser",
+      "icon": "eraser",
+      "shortcut": "E",
+      "type": "keystroke"
+    },
+    {
+      "label": "Move",
+      "icon": "mouse-pointer",
+      "shortcut": "V",
+      "type": "keystroke"
+    },
+    {
+      "label": "Transform",
+      "icon": "layers",
+      "shortcut": "Cmd+T",
+      "type": "keystroke"
+    },
+    {
+      "label": "Undo",
+      "icon": "rotate-ccw",
+      "shortcut": "Cmd+Z",
+      "type": "keystroke"
+    },
+    {
+      "label": "Save",
+      "icon": "save",
+      "shortcut": "Cmd+S",
+      "type": "keystroke"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "note": "Initial sample pack for creative workflows."
+    }
+  ]
+}

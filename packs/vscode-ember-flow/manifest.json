@@ -1,0 +1,75 @@
+{
+  "slug": "vscode-ember-flow",
+  "title": "VS Code Ember Flow",
+  "summary": "Palette, quick open, format, terminal, and a quick Git status shell slice for fast coding sessions.",
+  "category": "Coding",
+  "app": "VS Code",
+  "appVersion": "VS Code 1.90+",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-29",
+  "popularity": 88,
+  "featured": true,
+  "accent": "#FF9A3C",
+  "file": "vscode-ember-flow.wheel.json",
+  "flags": [
+    "shell-commands"
+  ],
+  "isSamplePlaceholder": true,
+  "commands": [
+    {
+      "label": "Commands",
+      "icon": "terminal",
+      "shortcut": "Shift+Cmd+P",
+      "type": "keystroke"
+    },
+    {
+      "label": "Quick Open",
+      "icon": "search",
+      "shortcut": "Cmd+P",
+      "type": "keystroke"
+    },
+    {
+      "label": "Terminal",
+      "icon": "code-2",
+      "shortcut": "Ctrl+`",
+      "type": "keystroke"
+    },
+    {
+      "label": "Format",
+      "icon": "sparkles",
+      "shortcut": "Opt+Shift+F",
+      "type": "keystroke"
+    },
+    {
+      "label": "Save",
+      "icon": "save",
+      "shortcut": "Cmd+S",
+      "type": "keystroke"
+    },
+    {
+      "label": "Comment",
+      "icon": "pencil",
+      "shortcut": "Cmd+/",
+      "type": "keystroke"
+    },
+    {
+      "label": "Sidebar",
+      "icon": "app-window",
+      "shortcut": "Cmd+B",
+      "type": "keystroke"
+    },
+    {
+      "label": "Git Status",
+      "icon": "git-branch",
+      "shortcut": "Shell",
+      "type": "shell"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-29",
+      "note": "Initial sample pack including a read-only Git status shell action."
+    }
+  ]
+}

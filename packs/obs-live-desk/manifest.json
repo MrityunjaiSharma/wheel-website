@@ -1,0 +1,80 @@
+{
+  "slug": "obs-live-desk",
+  "title": "OBS Live Desk",
+  "summary": "Silent scene switching, stream/record toggles, and mic mute arranged for muscle memory.",
+  "category": "Streaming",
+  "app": "OBS Studio",
+  "appVersion": "OBS Studio 30.0+",
+  "version": "1.2.0",
+  "updatedAt": "2026-12-28",
+  "popularity": 98,
+  "featured": true,
+  "accent": "#EF4444",
+  "file": "obs-live-desk.wheel.json",
+  "flags": [
+    "obs-websocket"
+  ],
+  "isSamplePlaceholder": true,
+  "commands": [
+    {
+      "label": "Starting",
+      "icon": "play",
+      "shortcut": "Scene",
+      "type": "obs"
+    },
+    {
+      "label": "Main Cam",
+      "icon": "video",
+      "shortcut": "Scene",
+      "type": "obs"
+    },
+    {
+      "label": "Screen",
+      "icon": "monitor",
+      "shortcut": "Scene",
+      "type": "obs"
+    },
+    {
+      "label": "BRB",
+      "icon": "pause",
+      "shortcut": "Scene",
+      "type": "obs"
+    },
+    {
+      "label": "Ending",
+      "icon": "power",
+      "shortcut": "Scene",
+      "type": "obs"
+    },
+    {
+      "label": "Record",
+      "icon": "disc",
+      "shortcut": "Toggle",
+      "type": "obs"
+    },
+    {
+      "label": "Stream",
+      "icon": "radio",
+      "shortcut": "Toggle",
+      "type": "obs"
+    },
+    {
+      "label": "Mute Mic",
+      "icon": "mic-off",
+      "shortcut": "Toggle",
+      "type": "obs"
+    }
+  ],
+  "changelog": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-28",
+      "note": "Added silent scene switching and pause recording slice."
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-10",
+      "note": "Initial sample pack release."
+    }
+  ]
+}

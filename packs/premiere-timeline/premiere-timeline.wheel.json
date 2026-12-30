@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "kind": "wheel-profile",
+  "profile": {
+    "id": "premiere-timeline",
+    "match": {
+      "type": "bundle",
+      "value": "com.adobe.PremierePro.24"
+    },
+    "mode": "hold",
+    "slices": [
+      {
+        "label": "Select",
+        "icon": "mouse-pointer",
+        "action": {
+          "type": "keystroke",
+          "keys": "v"
+        }
+      },
+      {
+        "label": "Razor",
+        "icon": "scissors",
+        "action": {
+          "type": "keystroke",
+          "keys": "c"
+        }
+      },
+      {
+        "label": "Play",
+        "icon": "play",
+        "action": {
+          "type": "keystroke",
+          "keys": "space"
+        }
+      },
+      {
+        "label": "Marker",
+        "icon": "bookmark",
+        "action": {
+          "type": "keystroke",
+          "keys": "m"
+        }
+      },
+      {
+        "label": "Undo",
+        "icon": "rotate-ccw",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+z"
+        }
+      },
+      {
+        "label": "Save",
+        "icon": "save",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+s"
+        }
+      },
+      {
+        "label": "Zoom Fit",
+        "icon": "search",
+        "action": {
+          "type": "keystroke",
+          "keys": "\\"
+        }
+      },
+      {
+        "label": "Export",
+        "icon": "download",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+m"
+        }
+      }
+    ]
+  },
+  "icons": {},
+  "backgrounds": {}
+}

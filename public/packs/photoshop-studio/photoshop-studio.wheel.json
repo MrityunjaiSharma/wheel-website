@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "kind": "wheel-profile",
+  "profile": {
+    "id": "photoshop-studio",
+    "match": {
+      "type": "bundle",
+      "value": "com.adobe.Photoshop"
+    },
+    "mode": "hold",
+    "slices": [
+      {
+        "label": "Brush",
+        "icon": "pencil",
+        "action": {
+          "type": "keystroke",
+          "keys": "b"
+        }
+      },
+      {
+        "label": "Eraser",
+        "icon": "eraser",
+        "action": {
+          "type": "keystroke",
+          "keys": "e"
+        }
+      },
+      {
+        "label": "Move",
+        "icon": "mouse-pointer",
+        "action": {
+          "type": "keystroke",
+          "keys": "v"
+        }
+      },
+      {
+        "label": "Transform",
+        "icon": "layers",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+t"
+        }
+      },
+      {
+        "label": "Undo",
+        "icon": "rotate-ccw",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+z"
+        }
+      },
+      {
+        "label": "Save",
+        "icon": "save",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+s"
+        }
+      }
+    ]
+  },
+  "icons": {},
+  "backgrounds": {}
+}

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "kind": "wheel-profile",
+  "profile": {
+    "id": "brave-speed-tabs",
+    "match": {
+      "type": "bundle",
+      "value": "com.brave.Browser"
+    },
+    "mode": "hold",
+    "slices": [
+      {
+        "label": "New Tab",
+        "icon": "plus",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+t"
+        }
+      },
+      {
+        "label": "Close Tab",
+        "icon": "x",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+w"
+        }
+      },
+      {
+        "label": "Reload",
+        "icon": "refresh-cw",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+r"
+        }
+      },
+      {
+        "label": "Reopen",
+        "icon": "rotate-ccw",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+shift+t"
+        }
+      },
+      {
+        "label": "Address",
+        "icon": "search",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+l"
+        }
+      },
+      {
+        "label": "Bookmark",
+        "icon": "bookmark",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+d"
+        }
+      },
+      {
+        "label": "Find",
+        "icon": "compass",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+f"
+        }
+      },
+      {
+        "label": "Volume",
+        "icon": "volume-2",
+        "action": {
+          "type": "system",
+          "command": "volume"
+        }
+      }
+    ]
+  },
+  "icons": {},
+  "backgrounds": {}
+}

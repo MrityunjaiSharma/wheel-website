@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "kind": "wheel-profile",
+  "profile": {
+    "id": "vscode-ember-flow",
+    "match": {
+      "type": "bundle",
+      "value": "com.microsoft.VSCode"
+    },
+    "mode": "hold",
+    "slices": [
+      {
+        "label": "Commands",
+        "icon": "terminal",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+shift+p"
+        }
+      },
+      {
+        "label": "Quick Open",
+        "icon": "search",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+p"
+        }
+      },
+      {
+        "label": "Terminal",
+        "icon": "code-2",
+        "action": {
+          "type": "keystroke",
+          "keys": "ctrl+`"
+        }
+      },
+      {
+        "label": "Format",
+        "icon": "sparkles",
+        "action": {
+          "type": "keystroke",
+          "keys": "alt+shift+f"
+        }
+      },
+      {
+        "label": "Save",
+        "icon": "save",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+s"
+        }
+      },
+      {
+        "label": "Comment",
+        "icon": "pencil",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+/"
+        }
+      },
+      {
+        "label": "Sidebar",
+        "icon": "app-window",
+        "action": {
+          "type": "keystroke",
+          "keys": "cmd+b"
+        }
+      },
+      {
+        "label": "Git Status",
+        "icon": "git-branch",
+        "action": {
+          "type": "shell",
+          "command": "git status -s"
+        }
+      }
+    ]
+  },
+  "icons": {},
+  "backgrounds": {}
+}
